@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patel CRM Dashboard</title>
+
+<style>
+
+body{
+font-family:Segoe UI,Tahoma,sans-serif;
+background:#eef2f7;
+margin:0;
+}
+
+
+.header{
+
+background:#111827;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+button{
+
+background:#d4af37;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+
+}
+
+
+.box{
+
+margin:30px;
+background:white;
+padding:25px;
+border-radius:20px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<script>
+
+
+let user =
+localStorage.getItem("customer");
+
+
+if(!user){
+
+window.location.href="login.html";
+
+}
+
+
+
+</script>
+
+
+
+
+
+<div class="header">
+
+
+<h2>Patel CRM Dashboard</h2>
+
+
+<button onclick="logout()">
+Logout
+</button>
+
+
+</div>
+
+
+
+
+<div class="box">
+
+
+<h3>Welcome 👋</h3>
+
+
+<p id="user"></p>
+
+
+
+<h3>Customer Management</h3>
+
+
+<p>
+Dashboard is ready ✅
+</p>
+
+
+</div>
+
+
+
+
+<script>
+
+
+document.getElementById("user").innerHTML =
+"Login User: " + localStorage.getItem("customer");
+
+
+
+function logout(){
+
+
+localStorage.removeItem("customer");
+
+
+window.location.href="login.html";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

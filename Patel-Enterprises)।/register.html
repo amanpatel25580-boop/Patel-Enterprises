@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Register</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+<h2>📝 Register</h2>
+
+
+<input id="userName" placeholder="Name">
+
+<input id="userPhone" placeholder="Phone">
+
+
+<input id="userEmail" placeholder="Email">
+
+
+<input id="userPassword" placeholder="Password" type="password">
+
+
+<button onclick="register()">
+Create Account
+</button>
+
+
+<p id="msg"></p>
+
+
+</div>
+
+
+
+<script>
+
+
+const url =
+"https://script.google.com/macros/s/AKfycbzZFzg0Pm0CfJu0LSIBDLJ7Rp_V5VzRsNwC6by-aRvo0hPH6QbR6mMn3qnEMiwzDBWjyQ/exec";
+
+
+
+function register(){
+
+
+fetch(url,{
+
+method:"POST",
+
+body:JSON.stringify({
+
+action:"register",
+
+name: document.getElementById("userName").value,
+
+phone: document.getElementById("userPhone").value,
+
+email: document.getElementById("userEmail").value,
+
+password: document.getElementById("userPassword").value
+
+
+})
+
+})
+
+
+.then(r=>r.json())
+
+.then(d=>{
+
+
+if(d.status=="registered"){
+
+
+document.getElementById("msg").innerHTML =
+"Account Created ✅";
+
+
+setTimeout(()=>{
+
+location.href="Login.html"
+
+},1000);
+
+
+}
+
+
+});
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

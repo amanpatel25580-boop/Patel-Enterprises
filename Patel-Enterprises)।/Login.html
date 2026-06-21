@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Login - Patel Enterprises</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+<h2>🔐 Login</h2>
+
+
+<input 
+id="email" 
+placeholder="Email"
+type="email">
+
+
+
+<input 
+id="password" 
+placeholder="Password"
+type="password">
+
+
+
+<button onclick="login()">
+Login
+</button>
+
+
+
+<p id="msg"></p>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+const url =
+"https://script.google.com/macros/s/AKfycbzZFzg0Pm0CfJu0LSIBDLJ7Rp_V5VzRsNwC6by-aRvo0hPH6QbR6mMn3qnEMiwzDBWjyQ/exec";
+
+
+
+
+
+function login(){
+
+
+
+let email =
+document.getElementById("email").value;
+
+
+
+let password =
+document.getElementById("password").value;
+
+
+
+
+fetch(url,{
+
+
+method:"POST",
+
+
+body:JSON.stringify({
+
+
+action:"login",
+
+
+email:email,
+
+
+password:password
+
+
+
+})
+
+
+})
+
+
+
+.then(response=>response.json())
+
+
+
+.then(data=>{
+
+
+
+if(data.status=="success"){
+
+
+
+document.getElementById("msg").innerHTML =
+"Login Successful ✅";
+
+
+
+setTimeout(()=>{
+
+
+location.href="dashboard.html";
+
+
+},800);
+
+
+
+}
+
+else if(data.status=="pending"){
+
+
+
+document.getElementById("msg").innerHTML =
+"Account Pending Approval ⏳";
+
+
+}
+
+
+else{
+
+
+
+document.getElementById("msg").innerHTML =
+"Wrong Email or Password ❌";
+
+
+}
+
+
+
+})
+
+
+
+.catch(error=>{
+
+
+document.getElementById("msg").innerHTML =
+"Server Error";
+
+
+});
+
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

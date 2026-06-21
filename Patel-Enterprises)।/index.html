@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patel Enterprises</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="top">
+
+<img src="logo.png" class="logo">
+
+<div>
+
+<h1>PATEL ENTERPRISES</h1>
+
+<p>GROWTH | SUCCESS | WEALTH</p>
+
+</div>
+
+
+<div>
+
+<button onclick="location.href='Login.html'">
+Login
+</button>
+
+<button onclick="location.href='register.html'">
+Register
+</button>
+
+</div>
+
+</div>
+
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="visitor.html">Visitors</a>
+<a href="Founder.html">Founder</a>
+<a href="help.html">Help</a>
+
+</nav>
+
+</header>
+
+
+
+
+<section class="hero">
+
+<h2>Building Brands. Growing Businesses.</h2>
+
+<p>Premium Digital Solutions</p>
+
+</section>
+
+
+
+
+
+<section>
+
+<h2>Our Services</h2>
+
+
+<div class="cards">
+
+
+<div>
+<h3>Digital Marketing</h3>
+<p>Grow your business online.</p>
+</div>
+
+
+<div>
+<h3>Branding</h3>
+<p>Premium identity creation.</p>
+</div>
+
+
+<div>
+<h3>Business Growth</h3>
+<p>Smart solutions.</p>
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+<section>
+
+
+<h2>Contact Us</h2>
+
+
+<form id="enquiryForm">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="number" name="phone" placeholder="Your Phone" required>
+
+<input type="email" name="email" placeholder="Your Email" required>
+
+<textarea name="message" placeholder="Your Message" required></textarea>
+
+<button type="submit">
+Submit Enquiry
+</button>
+
+<p id="successMsg"></p>
+
+</form>
+
+
+
+<h3 id="status"></h3>
+
+
+</section>
+
+
+
+
+
+
+
+<script>
+
+document
+.getElementById("enquiryForm")
+.addEventListener("submit",function(e){
+
+
+e.preventDefault();
+
+
+let form = document.getElementById("enquiryForm");
+
+
+let data={
+
+name:form.name.value,
+
+phone:form.phone.value,
+
+email:form.email.value,
+
+message:form.message.value
+
+};
+
+
+
+fetch("https://script.google.com/macros/s/AKfycbzZFzg0Pm0CfJu0LSIBDLJ7Rp_V5VzRsNwC6by-aRvo0hPH6QbR6mMn3qnEMiwzDBWjyQ/exec",
+{
+
+method:"POST",
+
+body:JSON.stringify(data)
+
+})
+
+.then(res=>res.text())
+
+.then(result=>{
+
+
+document.getElementById("successMsg").innerHTML =
+"✅ Data Saved Successfully";
+
+
+document.getElementById("successMsg").style.color="green";
+
+
+form.reset();
+
+
+})
+
+
+.catch(error=>{
+
+
+document.getElementById("successMsg").innerHTML =
+"❌ Data Save Failed";
+
+
+document.getElementById("successMsg").style.color="red";
+
+
+});
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>

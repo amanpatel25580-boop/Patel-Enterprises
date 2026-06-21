@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Visitors - Patel Enterprises</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="top">
+
+<img src="logo.png" class="logo">
+
+<div>
+
+<h1>PATEL ENTERPRISES</h1>
+
+<p>GROWTH | SUCCESS | WEALTH</p>
+
+</div>
+
+</div>
+
+
+<nav>
+
+<a href="index.html">Home</a>
+
+<a href="founder.html">Founder</a>
+
+<a href="visitor.html">Visitor</a>
+
+</nav>
+
+</header>
+
+
+
+<div class="box">
+
+
+<h2>Total Website Visitors</h2>
+
+
+<h1 id="visitorCount">
+Loading...
+</h1>
+
+
+<p>
+People visited this website
+</p>
+
+
+</div>
+
+
+
+<script>
+
+
+fetch("https://script.google.com/macros/s/AKfycbzZFzg0Pm0CfJu0LSIBDLJ7Rp_V5VzRsNwC6by-aRvo0hPH6QbR6mMn3qnEMiwzDBWjyQ/exec")
+
+
+.then(response => response.text())
+
+
+.then(count => {
+
+
+document.getElementById("visitorCount")
+.innerHTML = count;
+
+
+});
+
+
+</script>
+
+
+
+</body>
+
+</html>
